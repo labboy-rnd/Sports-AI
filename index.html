@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>과제관리 안내</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --ink:#18212f; --sub:#5b6676; --line:#e3e7ec;
+    --brand:#1f4e8c; --brand-soft:#e8eff8; --accent:#d9480f;
+    --done:#8a94a3; --now:#1f7a4d; --next:#1f4e8c;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:64px}
+  body{margin:0;font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:15px}
+  a{color:var(--brand)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+  nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;gap:4px;align-items:center;height:56px;overflow-x:auto}
+  nav .logo{font-weight:700;margin-right:auto;white-space:nowrap}
+  nav a{text-decoration:none;color:var(--sub);padding:6px 10px;border-radius:6px;white-space:nowrap;font-size:14px}
+  nav a:hover{background:var(--brand-soft);color:var(--brand)}
+
+  header{background:var(--brand);color:#fff;padding:44px 0 36px}
+  header h1{margin:0 0 4px;font-size:28px;letter-spacing:-.02em}
+  header p{margin:0;opacity:.85}
+  .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:24px}
+  .meta > div{background:rgba(255,255,255,.1);border-radius:10px;padding:12px 14px}
+  .meta b{display:block;font-size:12px;font-weight:500;opacity:.75}
+  .meta span{font-weight:600}
+  .progress{height:6px;background:rgba(255,255,255,.2);border-radius:3px;margin-top:8px;overflow:hidden}
+  .progress i{display:block;height:100%;background:#fff}
+
+  section{padding:40px 0 8px}
+  h2{font-size:21px;margin:0 0 4px;letter-spacing:-.02em}
+  .desc{color:var(--sub);margin:0 0 16px;font-size:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px}
+
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--sub)}
+  .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+
+  details{border-bottom:1px solid var(--line)}
+  details:last-child{border-bottom:0}
+  summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;gap:10px;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary:hover{background:#fafbfc}
+  .tag{font-size:12px;padding:2px 8px;border-radius:4px;background:var(--brand-soft);color:var(--brand);white-space:nowrap;font-weight:600}
+  .pin{background:#fde8df;color:var(--accent)}
+  .t{flex:1;font-weight:600}
+  .d{color:var(--sub);font-size:13px;white-space:nowrap}
+  .dday{font-size:12px;font-weight:700;color:var(--accent);white-space:nowrap}
+  .body{padding:0 18px 16px 18px;color:#333}
+  .body ul{margin:8px 0 0;padding-left:18px}
+
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:14px}
+  th{font-size:12px;color:var(--sub);font-weight:600;background:#fafbfc}
+  tr:last-child td{border-bottom:0}
+
+  .tl{padding:8px 0}
+  .tl-item{display:grid;grid-template-columns:170px 18px 1fr;gap:12px;padding:10px 18px;align-items:start}
+  .tl-date{color:var(--sub);font-size:13px;padding-top:2px}
+  .dot{width:12px;height:12px;border-radius:50%;margin-top:6px;border:2px solid var(--next);background:#fff}
+  .done .dot{border-color:var(--done);background:var(--done)}
+  .now .dot{border-color:var(--now);background:var(--now);box-shadow:0 0 0 4px #d6efe2}
+  .done .tl-title{color:var(--done)}
+  .milestone .dot{border-radius:2px;transform:rotate(45deg)}
+  .st{font-size:11px;font-weight:700;margin-left:6px;padding:1px 6px;border-radius:4px}
+  .st.now{background:#d6efe2;color:var(--now)} .st.next{background:var(--brand-soft);color:var(--next)} .st.done{background:#eef0f3;color:var(--done)}
+  .owner{color:var(--sub);font-size:13px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .org{padding:16px}
+  .org .role{font-size:12px;color:var(--brand);font-weight:600}
+  .org h3{margin:2px 0 6px;font-size:16px}
+  .org p{margin:0;font-size:13px;color:var(--sub)}
+  .upd{padding:14px 18px;border-bottom:1px solid var(--line)}
+  .upd:last-child{border-bottom:0}
+  .upd b{display:block}
+  .upd span{color:var(--sub);font-size:13px}
+
+  footer{padding:40px 0;color:var(--sub);font-size:13px;text-align:center}
+  @media (max-width:640px){
+    .tl-item{grid-template-columns:1fr;gap:2px}.dot{display:none}
+    th:nth-child(3),td:nth-child(3){display:none}
+    summary{flex-wrap:wrap}
+  }
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <span class="logo" id="navTitle">과제관리</span>
+  <a href="#notice">공지사항</a><a href="#docs">안내자료</a><a href="#schedule">추진일정</a><a href="#consortium">컨소시엄</a>
+</div></nav>
+
+<header><div class="wrap">
+  <h1 id="pTitle"></h1><p id="pSub"></p>
+  <div class="meta" id="pMeta"></div>
+</div></header>
+
+<main class="wrap">
+  <section id="notice">
+    <h2>공지사항</h2><p class="desc">연구계획 · 평가 · 실증 · 정산 관련 안내</p>
+    <div class="chips" id="noticeChips"></div>
+    <div class="card" id="noticeList"></div>
+  </section>
+
+  <section id="docs">
+    <h2>안내자료</h2><p class="desc">전담기관 배포자료, 양식, 참고문서</p>
+    <div class="chips" id="docChips"></div>
+    <div class="card"><table><thead><tr><th>구분</th><th>자료명</th><th>배포</th><th>일자</th></tr></thead><tbody id="docList"></tbody></table></div>
+  </section>
+
+  <section id="schedule">
+    <h2>추진일정</h2><p class="desc">날짜 기준으로 완료·진행중·예정이 자동 표시됩니다 (◆ 마감·평가 등 주요 시점)</p>
+    <div class="card tl" id="tl"></div>
+  </section>
+
+  <section id="consortium">
+    <h2>컨소시엄</h2><p class="desc">참여기관 및 주요 진행사항</p>
+    <div class="grid" id="orgs"></div>
+    <h2 style="font-size:17px;margin-top:28px">주요 진행사항</h2><p class="desc">정기회의 결과 및 결정사항</p>
+    <div class="card" id="updates"></div>
+  </section>
+</main>
+
+<footer id="foot"></footer>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  const S = window.SITE, P = S.project;
+  const today = new Date(); today.setHours(0,0,0,0);
+  const D = s => { const d = new Date(s + "T00:00:00"); return d; };
+  const fmt = s => s.replaceAll("-", ".");
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const dday = s => { const n = Math.round((D(s) - today) / 864e5); return n > 0 ? "D-" + n : n === 0 ? "D-DAY" : null; };
+
+  /* 헤더 */
+  document.title = P.title + " · 과제관리";
+  navTitle.textContent = P.title;
+  pTitle.textContent = P.title; pSub.textContent = P.subtitle;
+  const s = D(P.period.start), e = D(P.period.end);
+  const pct = Math.max(0, Math.min(100, Math.round((today - s) / (e - s) * 100)));
+  const next = S.schedule.filter(x => D(x.end) >= today).sort((a,b) => D(a.start) - D(b.start))[0];
+  pMeta.innerHTML = `
+    <div><b>과제기간</b><span>${fmt(P.period.start)} ~ ${fmt(P.period.end)}</span><div class="progress"><i style="width:${pct}%"></i></div></div>
+    <div><b>현재 단계</b><span>${esc(P.currentStage)}</span></div>
+    <div><b>다음 일정</b><span>${next ? esc(next.title) + (dday(next.start) ? " · " + dday(next.start) : " · 진행중") : "-"}</span></div>
+    <div><b>문의</b><span>${esc(P.manager)}<br><a style="color:#fff" href="mailto:${esc(P.contact)}">${esc(P.contact)}</a></span></div>`;
+
+  /* 필터 칩 공통 */
+  function chips(el, cats, onPick){
+    let cur = "전체";
+    const draw = () => { el.innerHTML = ["전체", ...cats].map(c => `<button class="chip ${c===cur?"on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join(""); };
+    el.onclick = ev => { const b = ev.target.closest(".chip"); if(!b) return; cur = b.dataset.c; draw(); onPick(cur); };
+    draw(); onPick(cur);
+  }
+  const uniq = arr => [...new Set(arr)];
+
+  /* 공지사항 */
+  const notices = [...S.notices].sort((a,b) => (b.pinned?1:0)-(a.pinned?1:0) || D(b.date)-D(a.date));
+  chips(noticeChips, uniq(notices.map(n => n.category)), cat => {
+    const list = notices.filter(n => cat === "전체" || n.category === cat);
+    noticeList.innerHTML = list.length ? list.map(n => {
+      const dd = n.due && dday(n.due);
+      const links = (n.links||[]).length ? `<ul>${n.links.map(l => `<li><a href="${esc(l.url)}" target="_blank">${esc(l.label)}</a></li>`).join("")}</ul>` : "";
+      return `<details>
+        <summary>${n.pinned?'<span class="tag pin">중요</span>':""}<span class="tag">${esc(n.category)}</span>
+          <span class="t">${esc(n.title)}</span>${dd?`<span class="dday">마감 ${dd}</span>`:""}<span class="d">${fmt(n.date)}</span></summary>
+        <div class="body">${esc(n.body)}${n.due?`<div class="owner" style="margin-top:6px">마감일: ${fmt(n.due)}</div>`:""}${links}</div>
+      </details>`;
+    }).join("") : '<div class="body" style="padding:18px">등록된 공지가 없습니다.</div>';
+  });
+
+  /* 안내자료 */
+  const docs = [...S.documents].sort((a,b) => D(b.date)-D(a.date));
+  chips(docChips, uniq(docs.map(d => d.type)), cat => {
+    docList.innerHTML = docs.filter(d => cat === "전체" || d.type === cat).map(d =>
+      `<tr><td><span class="tag">${esc(d.type)}</span></td><td><a href="${esc(d.url)}" target="_blank">${esc(d.title)}</a></td><td>${esc(d.source)}</td><td class="d">${fmt(d.date)}</td></tr>`).join("");
+  });
+
+  /* 추진일정 */
+  tl.innerHTML = [...S.schedule].sort((a,b) => D(a.start)-D(b.start)).map(x => {
+    const st = D(x.end) < today ? "done" : D(x.start) <= today ? "now" : "next";
+    const label = {done:"완료", now:"진행중", next:"예정"}[st];
+    const date = x.start === x.end ? fmt(x.start) : `${fmt(x.start)} ~ ${fmt(x.end).slice(5)}`;
+    const dd = st === "next" && dday(x.start);
+    return `<div class="tl-item ${st} ${x.milestone?"milestone":""}">
+      <div class="tl-date">${date}</div><div class="dot"></div>
+      <div><span class="tl-title"><b>${esc(x.title)}</b></span><span class="st ${st}">${label}${dd?" "+dd:""}</span><div class="owner">${esc(x.owner||"")}</div></div>
+    </div>`;
+  }).join("");
+
+  /* 컨소시엄 */
+  orgs.innerHTML = S.consortium.map(o => `<div class="card org"><div class="role">${esc(o.role)}</div><h3>${esc(o.name)}</h3><p>${esc(o.lead)}</p><p style="margin-top:6px">${esc(o.tasks)}</p></div>`).join("");
+  updates.innerHTML = [...S.updates].sort((a,b) => D(b.date)-D(a.date)).map(u => `<div class="upd"><span>${fmt(u.date)}</span><b>${esc(u.title)}</b><div>${esc(u.body)}</div></div>`).join("");
+
+  foot.innerHTML = `${esc(P.lead)} · 최종 업데이트 ${fmt(P.updated)}<br>본 페이지는 컨소시엄 참여 연구진 안내용입니다.`;
+})();
+</script>
+</body>
+</html>
